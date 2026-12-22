@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #17181a);
+  --ink: light-dark(#15171a, #f1f1ef);
+  --soft: light-dark(#5c6066, #a3a6ab);
+  --line: light-dark(#dcdee1, #33363a);
+  --rest: light-dark(#eceef0, #222427);
+  --blue: #1547f0;
+  font:
+    16px/1.45 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+}
+h1,
+h2,
+.code {
+  font-family:
+    'Segoe UI Variable Display',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+  text-wrap: balance;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.text-button {
+  border: 0;
+  padding: 6px 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+}
+.text-button:hover {
+  text-decoration-color: currentColor;
+}
+.main-button {
+  min-height: 56px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+}
+.main-button:hover:enabled {
+  background: color-mix(in srgb, var(--blue) 86%, #000);
+}
+.on .main-button {
+  background: #fff;
+  color: var(--blue);
+}
+.on .main-button:hover:enabled {
+  background: #dfe6ff;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 650;
+}
+.on .brand img {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  .brand img {
+    filter: brightness(0) invert(1);
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wifora</title>
+    <link rel="icon" href="/shared/logo.svg" />
+    <link rel="stylesheet" href="/shared/style.css" />
+    <link rel="stylesheet" href="/pc/pc.css" />
+    <script type="module" src="/pc/pc.js"></script>
+  </head>
+  <body>
+    <main id="air" class="air">
+      <header>
+        <span class="brand"><img src="/shared/logo.svg" alt="" width="37" height="24" />Wifora</span>
+        <button id="language" class="text-button" type="button" data-t="otherLanguage"></button>
+      </header>
+
+      <section class="now">
+        <div class="title">
+          <h1 id="title" aria-live="polite"></h1>
+          <button id="stop" type="button"><i aria-hidden="true"></i><span data-t="stop"></span></button>
+        </div>
+        <p id="detail" class="detail" role="status"></p>
+        <p id="problem" class="problem" role="alert" hidden></p>
+      </section>
+
+      <div class="stage">
+        <button id="power" type="button"><i aria-hidden="true"></i><span id="powerText"></span></button>
+        <canvas id="level" aria-hidden="true"></canvas>
+      </div>
+
+      <form class="controls">
+        <label class="row wide">
+          <span data-t="volume"></span>
+          <span class="slider"
+            ><input id="volume" type="range" min="0" max="100" value="100" /><output id="volumeText">100%</output></span
+          >
+        </label>
+        <div class="row" role="radiogroup" aria-labelledby="sourceLabel">
+          <span id="sourceLabel" data-t="source"></span>
+          <span class="choice">
+            <label id="windowsChoice"
+              ><input type="radio" name="source" value="windows" checked /><span data-t="sourceWindows"></span
+            ></label>
+            <label><input type="radio" name="source" value="browser" /><span data-t="sourceBrowser"></span></label>
+          </span>
+        </div>
+        <div class="row" role="radiogroup" aria-labelledby="modeLabel">
+          <span id="modeLabel" data-t="mode"></span>
+          <span class="choice">
+            <label><input type="radio" name="mode" value="auto" checked /><span data-t="modeAuto"></span></label>
+            <label><input type="radio" name="mode" value="video" /><span data-t="modeVideo"></span></label>
+            <label><input type="radio" name="mode" value="weak" /><span data-t="modeWeak"></span></label>
+          </span>
+        </div>
+        <div class="row" role="radiogroup" aria-labelledby="styleLabel">
+          <span id="styleLabel" data-t="style"></span>
+          <span class="choice">
+            <label><input type="radio" name="style" value="normal" checked /><span data-t="styleNormal"></span></label>
+            <label><input type="radio" name="style" value="voices" /><span data-t="styleVoices"></span></label>
+            <label><input type="radio" name="style" value="night" /><span data-t="styleNight"></span></label>
+          </span>
+        </div>
+        <div class="row">
+          <span data-t="recording"></span>
+          <button id="record" class="text-button" type="button"></button>
+        </div>
+        <p id="hint" class="soft wide" role="status"></p>
+      </form>
+    </main>
+
+    <aside class="side">
+      <section id="pairing">
+        <h2 data-t="scan"></h2>
+        <img id="qr" class="qr" alt="QR" width="280" height="280" />
+        <p id="orType" class="soft"></p>
+        <p id="code" class="code"></p>
+        <label id="networkRow" class="network soft" hidden>
+          <span data-t="network"></span>
+          <select id="network"></select>
+        </label>
+        <p class="soft" data-t="sameWifi"></p>
+        <details class="soft">
+          <summary data-t="notOpening"></summary>
+          <p data-t="firewall"></p>
+        </details>
+      </section>
+      <p id="noNetwork" class="problem" data-t="noNetwork" hidden></p>
+
+      <section class="phones">
+        <h2 data-t="phones"></h2>
+        <p id="phonesEmpty" class="soft" data-t="phonesEmpty"></p>
+        <ul id="phones"></ul>
+      </section>
+    </aside>
+  </body>
+</html>

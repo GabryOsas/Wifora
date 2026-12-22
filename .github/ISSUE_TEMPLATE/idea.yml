@@ -1,0 +1,10 @@
+name: Idea
+description: Something Wifora could do / Qualcosa che Wifora potrebbe fare
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and when would you use it? / Cosa vorresti, e quando ti servirebbe?
+    validations:
+      required: true

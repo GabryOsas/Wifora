@@ -1,0 +1,546 @@
+:root {
+  --blue: #1547f0;
+  --ink: #15171a;
+  --soft: #565b62;
+  --line: #dcdee1;
+  --rest: #eceef0;
+  --edge: max(24px, calc(50vw - 584px));
+  font:
+    18px/1.55 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+.start {
+  font-family:
+    'Segoe UI Variable Display',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+  font-weight: 650;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.soft {
+  color: var(--soft);
+}
+.blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+nav,
+.hero,
+main > section,
+.wiki,
+footer {
+  padding-inline: var(--edge);
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-block: 22px;
+}
+nav a {
+  padding-block: 8px;
+}
+nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-weight: 650;
+  text-decoration: none;
+}
+.blue nav img {
+  filter: brightness(0) invert(1);
+}
+
+/* The first screen is the logo with the real pages inside. */
+.hero {
+  padding-block: clamp(24px, 4.5vh, 48px) 72px;
+}
+.lead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 64px;
+  margin: 20px 0 clamp(36px, 6vh, 60px);
+  font-size: 20px;
+}
+.lead p {
+  max-width: 33em;
+}
+.download {
+  flex: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.download:hover {
+  background: #dfe6ff;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 74.2fr 24.3fr;
+  gap: 1.5%;
+  align-items: end;
+}
+.duo > div {
+  position: relative;
+}
+.duo img {
+  width: 100%;
+  border: solid #fff;
+}
+.duo .pc img {
+  border-width: clamp(4px, 0.9vw, 11px) 0 clamp(4px, 0.9vw, 11px) clamp(4px, 0.9vw, 11px);
+  border-radius: 2.4vw 0 0 2.4vw;
+}
+.duo .pc::after {
+  content: '';
+  display: block;
+  width: 42%;
+  height: clamp(4px, 1vw, 13px);
+  margin: clamp(4px, 1vw, 13px) auto 0;
+  border-radius: 1vw;
+  background: #fff;
+}
+.duo .phone img {
+  border-width: clamp(4px, 0.9vw, 11px);
+  border-radius: 2.4vw;
+}
+@media (min-width: 1240px) {
+  .duo .pc img {
+    border-radius: 30px 0 0 30px;
+  }
+  .duo .phone img {
+    border-radius: 31px;
+  }
+}
+
+main > section {
+  padding-block: 96px;
+}
+.steps {
+  padding: 0;
+  margin-top: 40px;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: center;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+.steps h3 {
+  margin-bottom: 8px;
+}
+.steps p {
+  max-width: 28em;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 232px;
+  border-radius: 14px;
+  background: var(--rest);
+}
+.file {
+  font-size: 22px;
+  font-weight: 600;
+}
+.file img {
+  width: 76px;
+  border-radius: 17px;
+}
+.start {
+  justify-content: flex-start;
+  gap: 0.45em;
+  padding-inline: 36px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+.start::before {
+  content: '';
+  width: 0.65em;
+  height: 0.75em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.start::after {
+  content: '';
+  flex: 1;
+  height: 7px;
+  margin-left: 1em;
+  background: radial-gradient(circle at 3.5px 50%, #fff 3.2px, transparent 3.7px) 0 0 / 14px 7px space;
+}
+.scan {
+  height: 252px;
+}
+.scan img {
+  width: 196px;
+}
+
+/* The same bars as in the app, one for every packet. */
+.repair-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 64px;
+}
+.repair-text p {
+  font-size: 20px;
+}
+.repair-text p + p {
+  margin-top: 12px;
+}
+#packets {
+  display: block;
+  width: 100%;
+  height: 220px;
+  margin-block: 48px 32px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+}
+.controls > * {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  border-top: 1px solid #4a71f5;
+}
+output {
+  min-width: 3.4em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor 0 0) 0 / var(--at) 100% no-repeat,
+    color-mix(in srgb, currentColor 28%, transparent);
+  color: #fff;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.switch {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 13px;
+  background: #4a71f5;
+  cursor: pointer;
+}
+.switch::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.15s;
+}
+.switch:checked {
+  background: #fff;
+}
+.switch:checked::before {
+  translate: 20px;
+  background: var(--blue);
+}
+.repair .note {
+  max-width: 44em;
+  margin-top: 32px;
+  color: #cfd9ff;
+  font-size: 16px;
+}
+button {
+  justify-self: end;
+  border: 0;
+  padding: 8px 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.facts {
+  margin-top: 40px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 4px 40px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  max-width: 38em;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding-block: 32px;
+  background: var(--rest);
+}
+footer a {
+  padding-block: 8px;
+}
+footer .brand {
+  margin-right: auto;
+}
+
+/* Wiki: index on the left, one long page on the right. */
+.wiki-head {
+  padding: 28px var(--edge) 56px;
+}
+.wiki-head p {
+  max-width: 34em;
+  margin-top: 16px;
+  font-size: 20px;
+}
+.wiki {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 80px;
+  padding-block: 56px 96px;
+}
+.index {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  padding: 0;
+  list-style: none;
+}
+.index a {
+  display: block;
+  padding: 7px 0;
+  text-decoration: none;
+  color: var(--soft);
+}
+.index a:hover,
+.index a[aria-current] {
+  color: var(--blue);
+}
+.index a[aria-current] {
+  font-weight: 600;
+}
+.wiki article > section {
+  max-width: 760px;
+  padding-bottom: 64px;
+  scroll-margin-top: 32px;
+}
+.wiki h2 {
+  margin-bottom: 20px;
+  font-size: 38px;
+}
+.wiki h3 {
+  margin: 32px 0 8px;
+  font-size: 21px;
+}
+.wiki p + p,
+.wiki p + ul,
+.wiki p + ol,
+.wiki p + dl,
+.wiki ol + p,
+.wiki ul + p,
+.wiki table + p,
+.wiki pre + p {
+  margin-top: 16px;
+}
+.wiki article ol,
+.wiki article ul {
+  padding-left: 1.3em;
+}
+.wiki li + li {
+  margin-top: 8px;
+}
+.wiki dl > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.wiki dt {
+  font-weight: 600;
+}
+.wiki dd p {
+  margin: 0;
+}
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+th {
+  color: var(--soft);
+  font-weight: 400;
+}
+code,
+pre {
+  font:
+    0.9em Consolas,
+    monospace;
+}
+pre {
+  margin-top: 16px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--rest);
+}
+
+.gone {
+  min-height: 100dvh;
+}
+.gone p {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+@media (max-width: 860px) {
+  nav {
+    gap: 20px;
+  }
+  .lead {
+    flex-direction: column;
+    align-items: start;
+  }
+  .hero {
+    padding-bottom: 56px;
+  }
+  main > section {
+    padding-block: 64px;
+  }
+  .steps li,
+  .repair-text,
+  .controls,
+  .facts > div,
+  .wiki,
+  .wiki dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    height: 168px;
+  }
+  .scan {
+    height: 252px;
+  }
+  .start {
+    padding-inline: 24px;
+    font-size: 32px;
+  }
+  .controls > * {
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+  }
+  #packets {
+    height: 150px;
+    margin-block: 36px 24px;
+  }
+  .wiki {
+    gap: 40px;
+  }
+  .index {
+    position: static;
+    columns: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

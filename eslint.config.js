@@ -1,68 +1,26 @@
+const names = (list) => Object.fromEntries(list.split(' ').map((name) => [name, 'readonly']))
+
+const shared = 'console URL WebSocket setTimeout clearTimeout setInterval clearInterval fetch AbortSignal'
+const node = `${shared} process Buffer`
+const browser =
+  `${shared} window document navigator location localStorage sessionStorage crypto devicePixelRatio performance requestAnimationFrame
+  addEventListener RTCPeerConnection RTCRtpReceiver AudioContext AudioWorkletNode BiquadFilterNode DynamicsCompressorNode
+  MediaStream MediaRecorder MediaMetadata Blob Option Worker RTCRtpScriptTransform TransformStream`.replace(/\s+/g, ' ')
+
+const rules = {
+  'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+  'no-undef': 'error',
+}
+
 export default [
+  { ignores: ['dist/'] },
+  { files: ['server/**', 'test/**', 'tools/**'], languageOptions: { globals: names(node) }, rules },
+  { files: ['web/**/*.js'], languageOptions: { globals: names(browser) }, rules },
   {
-    ignores: ['node_modules/**', 'public/wifora-logo.png', 'package-lock.json', '.git/**'],
+    files: ['web/pc/red-worker.js'],
+    languageOptions: { globals: { onmessage: 'writable', onrtctransform: 'writable' } },
+    rules,
   },
-  {
-    files: ['**/*.js', '**/*.mjs'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: {
-        console: 'readonly',
-        process: 'readonly',
-        Buffer: 'readonly',
-        setTimeout: 'readonly',
-        clearTimeout: 'readonly',
-        setInterval: 'readonly',
-        clearInterval: 'readonly',
-        setImmediate: 'readonly',
-        clearImmediate: 'readonly',
-        URL: 'readonly',
-        URLSearchParams: 'readonly',
-        crypto: 'readonly',
-        btoa: 'readonly',
-        atob: 'readonly',
-        window: 'readonly',
-        document: 'readonly',
-        navigator: 'readonly',
-        location: 'readonly',
-        localStorage: 'readonly',
-        sessionStorage: 'readonly',
-        WebSocket: 'readonly',
-        RTCPeerConnection: 'readonly',
-        RTCSessionDescription: 'readonly',
-        RTCIceCandidate: 'readonly',
-        requestAnimationFrame: 'readonly',
-        cancelAnimationFrame: 'readonly',
-        AudioContext: 'readonly',
-        webkitAudioContext: 'readonly',
-        MediaStream: 'readonly',
-        fetch: 'readonly',
-        AbortSignal: 'readonly',
-        AudioWorkletNode: 'readonly',
-        MediaRecorder: 'readonly',
-        MediaMetadata: 'readonly',
-        Blob: 'readonly',
-        MediaStreamTrackProcessor: 'readonly',
-      },
-    },
-    rules: {
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
-      'no-undef': 'error',
-      'no-constant-condition': 'warn',
-      'no-empty': ['warn', { allowEmptyCatch: true }],
-    },
-  },
-  {
-    files: ['public/wifora-sw.js'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: {
-        self: 'readonly',
-        caches: 'readonly',
-        clients: 'readonly',
-      },
-    },
-  },
+  // This function is sent to the page and runs there.
+  { files: ['tools/loss-test/harness.mjs'], languageOptions: { globals: names('window') }, rules },
 ]

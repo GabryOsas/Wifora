@@ -1,0 +1,365 @@
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+}
+
+/* Left: what the PC is doing. It turns blue only while sound is on its way. */
+.air {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 4vh, 40px);
+  padding: 28px clamp(28px, 5vw, 72px) 24px;
+  background: var(--rest);
+  transition: color 0.2s;
+}
+.air.on {
+  --soft: #cfd9ff;
+  --line: #4a71f5;
+  color: #fff;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(52px, min(8vw, 14vh), 128px);
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.detail {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 19px;
+  color: var(--soft);
+}
+.problem {
+  max-width: 34em;
+  margin-top: 20px;
+  padding-left: 14px;
+  border-left: 4px solid #e0492f;
+}
+
+.controls {
+  margin-top: auto;
+}
+/* Start takes the whole stage, with the flat line of a silent PC on it. On air the same place shows the sound. */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 132px;
+  max-height: 50vh;
+  font-size: clamp(34px, 5vh, 60px);
+}
+#power,
+#stop {
+  display: flex;
+  align-items: center;
+  border: 0;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#power {
+  position: relative;
+  gap: 0.45em;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.9em;
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  font-size: inherit;
+}
+/* Pressing Start spreads its blue over the panel. */
+#power::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  visibility: visible;
+  border-radius: inherit;
+  background: var(--blue);
+  box-shadow: 0 0 0 0 var(--blue);
+  transition:
+    box-shadow 0.45s ease-out,
+    background-color 0.15s;
+}
+#power:hover:enabled::before {
+  background: color-mix(in srgb, var(--blue) 86%, #000);
+}
+.on #power {
+  visibility: hidden;
+}
+.on #power::before {
+  box-shadow: 0 0 0 200vmax var(--blue);
+}
+#power:disabled {
+  opacity: 1;
+}
+#power i {
+  width: 0.65em;
+  height: 0.75em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#stop {
+  gap: 0.6em;
+  padding: 0.6em 1.1em;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font-size: clamp(19px, 2.6vh, 26px);
+}
+#stop:hover {
+  background: #dfe6ff;
+}
+#stop i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 3px;
+  background: currentColor;
+}
+.air:not(.on) #stop {
+  display: none;
+}
+#level {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.air:not(.on) #level {
+  left: 6.8em;
+  width: calc(100% - 6.8em - 36px);
+}
+
+@container (min-width: 1000px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+output {
+  min-width: 3.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  --at: 100%;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(currentColor 0 0) 0 / var(--at) 100% no-repeat,
+    color-mix(in srgb, currentColor 28%, transparent);
+  color: var(--blue);
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.on input[type='range'] {
+  color: #fff;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.choice label {
+  position: relative;
+  padding: 6px 0;
+  color: var(--soft);
+  cursor: pointer;
+}
+.choice label:hover,
+.choice label:has(:checked) {
+  color: inherit;
+}
+.choice label:has(:checked) {
+  font-weight: 600;
+  box-shadow: inset 0 -3px currentColor;
+}
+.choice label:has(:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.choice label:has(:disabled) {
+  cursor: default;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+#hint {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#record {
+  justify-self: start;
+}
+
+/* Right: how to connect a phone, and who is connected. */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 32px 40px;
+}
+h2 {
+  margin-bottom: 16px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.soft {
+  color: var(--soft);
+}
+.qr {
+  display: block;
+  margin-bottom: 22px;
+  box-sizing: content-box;
+}
+/* Many phones cannot read a light code on a dark page. */
+@media (prefers-color-scheme: dark) {
+  .qr {
+    padding: 24px;
+    border-radius: 22px;
+    background: #fff;
+  }
+}
+.code {
+  margin-bottom: 10px;
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+.network {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+select {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+summary {
+  width: fit-content;
+  margin-top: 6px;
+  cursor: pointer;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+li strong {
+  font-weight: 600;
+}
+li .state {
+  grid-row: 2;
+  color: var(--soft);
+}
+li .state.bad {
+  color: light-dark(#b3341d, #ff8d78);
+}
+li button {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+@media (max-width: 960px) {
+  body {
+    display: block;
+  }
+  .air {
+    min-height: 88dvh;
+  }
+  .stage {
+    font-size: 30px;
+  }
+  .row {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+  .side {
+    padding-inline: 28px;
+  }
+}
+@media (max-height: 700px) {
+  .side {
+    gap: 22px;
+    padding-block: 20px 12px;
+  }
+  .qr {
+    width: 240px;
+    height: 240px;
+    margin-bottom: 14px;
+  }
+  .air {
+    padding-block: 18px 14px;
+  }
+  .stage {
+    min-height: 84px;
+  }
+  .row {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #power::before {
+    transition: none;
+  }
+}

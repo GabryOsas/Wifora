@@ -1,0 +1,38 @@
+name: Something does not work / Qualcosa non va
+description: Sound with gaps, a phone that does not connect, an error
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Cosa succede?
+      description: What you did, what you expected, what you got. A screenshot of the PC page helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wifora version / Versione di Wifora
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and browser / Telefono e browser
+      placeholder: iPhone 15, Safari
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode / Modalità
+      options:
+        - Automatic / Automatica
+        - Films and games / Film e giochi
+        - Weak Wi-Fi / Wi-Fi debole
+  - type: textarea
+    id: network
+    attributes:
+      label: Network / Rete
+      description: Is the PC on Wi-Fi or on a cable? How far is the phone from the router?

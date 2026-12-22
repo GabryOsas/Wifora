@@ -1,328 +1,358 @@
 <!doctype html>
-<html lang="it" data-theme="dark">
+<html lang="it">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Benvenuto nella Wiki · Wifora Wiki</title>
+    <title>Wiki di Wifora</title>
     <meta
       name="description"
-      content="Wiki ufficiale di Wifora: installazione, guide, architettura, protocollo, sicurezza e risoluzione dei problemi."
+      content="Come si usa Wifora, cosa fa ogni impostazione e cosa fare quando qualcosa non va."
     />
-    <link rel="icon" type="image/png" href="../../assets/wifora-logo.png" />
-    <meta name="theme-color" content="#0f1115" />
-    <link rel="stylesheet" href="../../assets/site.css" />
+    <meta property="og:title" content="Wiki di Wifora" />
+    <meta
+      property="og:description"
+      content="Come si usa Wifora, cosa fa ogni impostazione e cosa fare quando qualcosa non va."
+    />
+    <meta property="og:image" content="https://gabryosas.github.io/Wifora/share-it.png" />
+    <meta name="theme-color" content="#1547f0" />
+    <link rel="canonical" href="https://gabryosas.github.io/Wifora/it/wiki/" />
+    <link rel="alternate" hreflang="en" href="https://gabryosas.github.io/Wifora/wiki/" />
+    <link rel="icon" href="../../logo.svg" />
+    <link rel="apple-touch-icon" href="../../icon.png" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script type="module" src="../../wiki.js"></script>
   </head>
-  <body data-page="index">
-    <header class="site-topbar">
-      <button id="sidebarOpenBtn" class="icon-btn nav-toggle" type="button" aria-label="Open wiki menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-      <a class="brand" href="../../assets/../index.html">
-        <img src="../../assets/wifora-logo.png" alt="Wifora logo" width="30" height="30" />
-        <span>Wifora</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html#features">Funzioni</a>
-        <a href="../index.html#how">Come funziona</a>
-        <a href="../index.html#performance">Prestazioni</a>
-        <a href="../index.html#download">Download</a>
-        <a href="index.html" style="color: var(--text-main); font-weight: 600">Wiki</a>
+  <body>
+    <header class="blue">
+      <nav>
+        <a class="brand" href="../"><img src="../../logo.svg" alt="" width="40" height="26" />Wifora</a>
+        <a href="./" aria-current="page">Wiki</a>
+        <a href="https://github.com/GabryOsas/Wifora">GitHub</a>
+        <a href="../../wiki/" lang="en" hreflang="en">English</a>
       </nav>
-      <div class="topbar-actions">
-        <a
-          class="icon-btn icon-btn--lang"
-          href="../../wiki/index.html"
-          aria-label="Cambia lingua / Switch language"
-          title="Italiano / English"
-        >
-          EN
-        </a>
-        <a
-          class="icon-btn"
-          href="https://github.com/GabryOsas/Wifora"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-            />
-          </svg>
-        </a>
-        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle theme" title="Dark/light theme">
-          <svg
-            id="sunIcon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            hidden
-          >
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-          <svg
-            id="moonIcon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </button>
+      <div class="wiki-head">
+        <h1>Wiki</h1>
+        <p>Come si usa Wifora, cosa fa ogni impostazione e cosa fare quando qualcosa non va.</p>
       </div>
     </header>
-
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-    <div class="wiki-shell">
-      <aside class="wiki-sidebar" id="wikiSidebar" aria-label="Wiki navigation">
-        <div style="display: flex; justify-content: flex-end; margin-bottom: 6px">
-          <button id="sidebarCloseBtn" class="icon-btn nav-toggle" type="button" aria-label="Close menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Inizia qui</div>
-          <a class="wiki-link" href="index.html">Benvenuto nella Wiki</a>
-          <a class="wiki-link" href="compatibility.html">Compatibilità Browser</a>
-          <a class="wiki-link" href="installation.html">Installazione</a>
-          <a class="wiki-link" href="quick-start.html">Guida Rapida (60 secondi)</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Guide pratiche</div>
-          <a class="wiki-link" href="host-guide.html">Guida Host — Trasmettere</a>
-          <a class="wiki-link" href="listener-guide.html">Guida Ascoltatore — Ricevere</a>
-          <a class="wiki-link" href="control-center.html">Control Center Web</a>
-          <a class="wiki-link" href="cli-menu.html">Menu CLI &amp; Script Windows</a>
-          <a class="wiki-link" href="native-wasapi.html">Helper WASAPI Nativo</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Configurazione</div>
-          <a class="wiki-link" href="configuration.html">Variabili d'Ambiente &amp; Porte</a>
-          <a class="wiki-link" href="networking.html">Rete, IP &amp; Discovery mDNS</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Architettura tecnica</div>
-          <a class="wiki-link" href="architecture.html">Architettura del Sistema</a>
-          <a class="wiki-link" href="dsp-audio.html">Pipeline DSP &amp; Codec Opus</a>
-          <a class="wiki-link" href="anae.html">Motore Adattivo ANAE</a>
-          <a class="wiki-link" href="playout-sync.html">Playout Elastico &amp; Clock Sync</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Riferimenti</div>
-          <a class="wiki-link" href="signaling-protocol.html">Protocollo WebSocket</a>
-          <a class="wiki-link" href="http-api.html">API HTTP</a>
-          <a class="wiki-link" href="performance.html">Benchmark &amp; Latenza</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Sicurezza</div>
-          <a class="wiki-link" href="security.html">Modello di Sicurezza &amp; Privacy</a>
-        </div>
-        <div class="wiki-cat">
-          <div class="wiki-cat-title">Assistenza</div>
-          <a class="wiki-link" href="troubleshooting.html">Risoluzione Problemi</a>
-          <a class="wiki-link" href="faq.html">FAQ</a>
-          <a class="wiki-link" href="development.html">Sviluppo &amp; Contribuire</a>
-        </div>
+    <main class="wiki">
+      <aside aria-label="Indice">
+        <ul class="index">
+          <li><a href="#start">Per iniziare</a></li>
+          <li><a href="#pc">La pagina sul PC</a></li>
+          <li><a href="#phone">La pagina sul telefono</a></li>
+          <li><a href="#problems">Se qualcosa non va</a></li>
+          <li><a href="#losses">Pacchetti persi</a></li>
+          <li><a href="#delay">Ritardo</a></li>
+          <li><a href="#security">Chi può ascoltare</a></li>
+          <li><a href="#advanced">Impostazioni avanzate</a></li>
+          <li><a href="#developers">Per chi programma</a></li>
+        </ul>
       </aside>
-
-      <main class="wiki-content">
-        <article class="wiki-article">
-          <nav class="breadcrumb" aria-label="Percorso">
-            <a href="../index.html">Wifora</a><span class="sep">/</span><span>Wiki</span><span class="sep">/</span
-            ><span>Benvenuto</span>
-          </nav>
-
-          <h1>Benvenuto nella Wiki di Wifora</h1>
-
-          <p class="lead">
-            <strong>Wifora</strong> è un server open source che trasmette l'audio del tuo PC Windows a qualsiasi
-            dispositivo connesso alla stessa rete locale — iPhone, iPad, Android o un secondo computer — direttamente
-            dal browser, senza installare app, senza cloud e con una latenza tipica di <strong>35–65 ms</strong>.
+      <article>
+        <section id="start">
+          <h2>Per iniziare</h2>
+          <ol>
+            <li>
+              <a href="https://github.com/GabryOsas/Wifora/releases/latest/download/Wifora-windows.zip"
+                >Scarica Wifora</a
+              >
+              ed estrai lo zip dove vuoi tenerlo. Non c’è niente da installare.
+            </li>
+            <li>
+              Fai doppio clic su <strong>Avvia Wifora.bat</strong>. Se Windows ti avvisa che il file viene da Internet,
+              scegli <strong>Ulteriori informazioni</strong> e poi <strong>Esegui comunque</strong>.
+            </li>
+            <li>
+              Se Windows chiede se Node.js può usare la rete, scegli <strong>Consenti</strong>. Altrimenti i telefoni
+              non raggiungono il PC.
+            </li>
+            <li>Premi <strong>Avvia</strong>, inquadra il codice con il telefono e tocca <strong>Ascolta</strong>.</li>
+          </ol>
+          <p>
+            Per spegnere Wifora chiudi la finestra nera. Se lo apri due volte, il secondo mostra solo la pagina del
+            primo.
+          </p>
+        </section>
+        <section id="pc">
+          <h2>La pagina sul PC</h2>
+          <dl>
+            <div>
+              <dt>Avvia e Ferma</dt>
+              <dd>
+                Il pannello diventa blu solo mentre il suono esce dal PC. Le barre sono il volume vero: se sono piatte,
+                Windows è in silenzio.
+              </dd>
+            </div>
+            <div>
+              <dt>Volume</dt>
+              <dd>Cambia il volume sui telefoni. Le casse del PC restano come sono.</dd>
+            </div>
+            <div>
+              <dt>Cosa trasmettere</dt>
+              <dd>
+                <strong>Tutto il PC</strong> manda tutto quello che suona su Windows. <strong>Scelgo io</strong> apre la
+                finestra del browser dove scegli una scheda o uno schermo: ricordati di attivare anche la condivisione
+                dell’audio.
+              </dd>
+            </div>
+            <div>
+              <dt>Modalità</dt>
+              <dd>
+                <strong>Automatica</strong> tiene il ritardo breve e lo fa crescere solo se il Wi-Fi perde pezzi.
+                <strong>Film e giochi</strong> ha il ritardo più corto e vuole un buon Wi-Fi.
+                <strong>Wi-Fi debole</strong> aspetta circa mezzo secondo in più, in cambio di quasi nessuna
+                interruzione.
+              </dd>
+            </div>
+            <div>
+              <dt>Suono</dt>
+              <dd>
+                <strong>Voci più chiare</strong> ha meno rimbombo e più parlato, per film e chiamate.
+                <strong>Notte</strong> alza i sussurri e abbassa le esplosioni. Per la musica lascia
+                <strong>Normale</strong>.
+              </dd>
+            </div>
+            <div>
+              <dt>Registrazione</dt>
+              <dd>Salva quello che stai trasmettendo in un file .webm, finché premi Ferma e salva.</dd>
+            </div>
+            <div>
+              <dt>Rete del PC</dt>
+              <dd>Compare solo se il PC è su più reti. Scegli quella su cui si trova il telefono.</dd>
+            </div>
+            <div>
+              <dt>Telefoni</dt>
+              <dd>Chi sta ascoltando e come va. Da qui puoi anche scollegare un telefono.</dd>
+            </div>
+          </dl>
+        </section>
+        <section id="phone">
+          <h2>La pagina sul telefono</h2>
+          <p>
+            Inquadra il codice con la fotocamera, oppure apri l’indirizzo scritto sotto e scrivi a mano i sei caratteri.
           </p>
           <p>
-            Questa documentazione spiega <strong>tutto</strong> il progetto: dall'installazione in 60 secondi fino ai
-            dettagli più profondi del protocollo di rete, del motore adattivo ANAE, della sincronizzazione di clock e
-            del modello di sicurezza. Se qualcosa non è chiaro, apri una issue su GitHub.
+            Se il PC non è ancora partito, il telefono aspetta e suona da solo quando premi Avvia. Se il collegamento
+            cade, si ricollega da solo.
           </p>
-
-          <h2 class="anchor-h" id="mappa">Mappa della documentazione</h2>
-          <div class="wiki-cards">
-            <a class="wiki-nav-card" href="quick-start.html">
-              <h3>Guida Rapida</h3>
-              <p>La tua prima trasmissione in meno di un minuto, passo per passo.</p>
-            </a>
-            <a class="wiki-nav-card" href="host-guide.html">
-              <h3>Guida Host</h3>
-              <p>Ogni pulsante dell'interfaccia di trasmissione: profili, DSP, registrazione, dispositivi.</p>
-            </a>
-            <a class="wiki-nav-card" href="listener-guide.html">
-              <h3>Guida Ascoltatore</h3>
-              <p>Ricevere l'audio su iPhone, iPad e Android: QR code, PWA, Wake Lock.</p>
-            </a>
-            <a class="wiki-nav-card" href="architecture.html">
-              <h3>Architettura</h3>
-              <p>Come funziona dentro: cattura, DSP, codec, WebRTC, signaling, stanze.</p>
-            </a>
-            <a class="wiki-nav-card" href="configuration.html">
-              <h3>Configurazione</h3>
-              <p>Tutte le variabili d'ambiente, le porte, il file di configurazione e la modalità HTTPS.</p>
-            </a>
-            <a class="wiki-nav-card" href="troubleshooting.html">
-              <h3>Risoluzione Problemi</h3>
-              <p>Sintomi, cause e soluzioni per i problemi più comuni.</p>
-            </a>
-          </div>
-
-          <h2 class="anchor-h" id="glossario">Glossario essenziale</h2>
-          <div class="table-wrap">
-            <table class="wt">
-              <thead>
-                <tr>
-                  <th>Termine</th>
-                  <th>Significato</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Host</strong></td>
-                  <td>Il PC Windows che trasmette l'audio di sistema tramite il browser (Chrome/Edge).</td>
-                </tr>
-                <tr>
-                  <td><strong>Listener</strong></td>
-                  <td>Il dispositivo che riceve l'audio (telefono, tablet o secondo PC).</td>
-                </tr>
-                <tr>
-                  <td><strong>Codice stanza (roomId)</strong></td>
-                  <td>
-                    Identificativo di 8 caratteri maiuscoli (es. <code class="inline">K7P2M9XA</code>) generato ad ogni
-                    trasmissione. Esclude caratteri ambigui come O/0 e I/1.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>hostKey</strong></td>
-                  <td>
-                    Chiave segreta a 256 bit (43 caratteri base64url) che autentica il PC trasmittente sulla stanza.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>listenerToken</strong></td>
-                  <td>
-                    Token opzionale a 128 bit incluso nel QR/link che impedisce a chiunque conosca solo il codice stanza
-                    di ascoltare.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ANAE</strong></td>
-                  <td>
-                    Adaptive Network Audio Engine: il motore che regola automaticamente bitrate e qualità in base allo
-                    stato della rete.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>DSP</strong></td>
-                  <td>
-                    Digital Signal Processing: la catena di filtri audio (high-pass, EQ, limiter) applicata prima della
-                    trasmissione.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>WASAPI</strong></td>
-                  <td>
-                    Windows Audio Session API: usata dall'helper nativo opzionale per catturare l'audio di sistema a
-                    livello OS.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>mDNS / Bonjour</strong></td>
-                  <td>
-                    Protocollo di annuncio dei servizi sulla rete locale: Wifora si publica come
-                    <code class="inline">_wifora._tcp.local</code>.
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>PWA</strong></td>
-                  <td>Progressive Web App: permette di "installare" Wifora sulla schermata home del telefono.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2 class="anchor-h" id="requisiti">Requisiti in sintesi</h2>
-          <ul>
-            <li><strong>PC host:</strong> Windows 10/11, Google Chrome o Microsoft Edge, Node.js ≥ 18.</li>
+          <p>
+            Tieni la pagina aperta mentre ascolti. Alcuni telefoni si zittiscono quando lo schermo si spegne: tenerlo
+            acceso da solo funziona solo con HTTPS, vedi <a href="#advanced">Impostazioni avanzate</a>.
+          </p>
+        </section>
+        <section id="problems">
+          <h2>Se qualcosa non va</h2>
+          <dl>
+            <div>
+              <dt>La pagina non si apre sul telefono</dt>
+              <dd>
+                PC e telefono devono essere sulla stessa rete, non su quella per gli ospiti. Poi cerca in Windows
+                “Consenti app tramite firewall” e attiva Node.js sulle reti private.
+              </dd>
+            </div>
+            <div>
+              <dt>Le barre sono piatte</dt>
+              <dd>
+                Non sta suonando niente, oppure suona su un dispositivo che non è quello predefinito. Scegli quello
+                giusto dall’icona del volume di Windows.
+              </dd>
+            </div>
+            <div>
+              <dt>Codice sbagliato</dt>
+              <dd>
+                Il codice cambia ogni volta che Wifora si avvia. Dopo otto errori il telefono deve aspettare fino a
+                mezzo minuto.
+              </dd>
+            </div>
+            <div>
+              <dt>Qualche interruzione</dt>
+              <dd>
+                Scegli la modalità <strong>Wi-Fi debole</strong>. Se non basta, avvicinati al router o usa la sua rete a
+                5 GHz. Se il PC può usare un cavo, metà del percorso non dipende più dal Wi-Fi. Se il router è troppo
+                lontano, attiva l’hotspot mobile di Windows e collega il telefono a quello, poi sceglilo in
+                <strong>Rete del PC</strong>: il suono va dritto dal PC al telefono.
+              </dd>
+            </div>
+            <div>
+              <dt>Immagini e suono non vanno a tempo</dt>
+              <dd>
+                Scegli la modalità <strong>Film e giochi</strong>. Le cuffie Bluetooth aggiungono un ritardo che Wifora
+                non può togliere.
+              </dd>
+            </div>
+            <div>
+              <dt>Il telefono è muto</dt>
+              <dd>Alza il volume del telefono, controlla che non sia in silenzioso e tocca Riprendi.</dd>
+            </div>
+            <div>
+              <dt>Wifora è aperto in un’altra scheda</dt>
+              <dd>Può trasmettere una sola pagina. Usa l’ultima che hai aperto, oppure ricarica questa.</dd>
+            </div>
+          </dl>
+        </section>
+        <section id="losses">
+          <h2>Pacchetti persi</h2>
+          <p>
+            Il suono viaggia in piccoli pacchetti e il Wi-Fi ne perde qualcuno. Wifora controlla due volte al secondo
+            come va ogni telefono, e lo protegge in quattro modi:
+          </p>
+          <ol>
             <li>
-              <strong>Riceventi:</strong> qualsiasi browser moderno (Safari iOS 15+, Chrome Android 10+, desktop) —
-              nessuna app.
+              Ogni pacchetto porta anche copie di quelli più vecchi: una su una buona rete, fino a cinque su una
+              pessima.
             </li>
+            <li>Quello che manca ancora viene richiesto, anche molte volte se c’è tempo.</li>
             <li>
-              <strong>Rete:</strong> host e ascoltatori sulla stessa LAN. Si consiglia Wi-Fi 5 GHz (o PC via Ethernet)
-              per la latenza ottimale.
+              Il telefono tiene da parte un po’ di suono prima di farlo sentire: di più su una rete che va male, di meno
+              su una buona.
+            </li>
+            <li>Se i pacchetti si perdono perché la rete è piena, Wifora ne manda di meno.</li>
+          </ol>
+          <p>Il browser inventa solo quello che resta. Questa è la quota di suono mancante:</p>
+          <table>
+            <tr>
+              <th>Cosa fa il Wi-Fi</th>
+              <th>Automatica</th>
+              <th>Wi-Fi debole</th>
+            </tr>
+            <tr>
+              <td>5% dei pacchetti persi</td>
+              <td>0%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>10% persi</td>
+              <td>0,08 – 0,13%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>20% persi</td>
+              <td>0 – 0,14%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>30% persi</td>
+              <td>0,15 – 0,45%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>Segnale assente per 0,1 s alla volta, il 15% del tempo</td>
+              <td>0,12 – 0,20%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>Blocchi fino a 0,2 s, una volta al secondo</td>
+              <td>0 – 0,09%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+            <tr>
+              <td>Tutti e due, con il 20% perso</td>
+              <td>0,50 – 0,83%</td>
+              <td><strong>0%</strong></td>
+            </tr>
+          </table>
+          <p class="soft">
+            Prove da mezzo minuto su un Wi-Fi simulato tra due schede di Chrome, dopo dieci secondi di ascolto. Nei
+            primi dieci secondi “Automatica” sta ancora imparando e ha perso fino al 6% sulle reti peggiori. La versione
+            1 perdeva il 3,2 – 8,4% con il 10% dei pacchetti persi. Non è misurata su telefoni veri.
+          </p>
+        </section>
+        <section id="delay">
+          <h2>Ritardo</h2>
+          <p>
+            Questo è il tempo che un suono impiega dal PC alla pagina del telefono nelle nostre prove, su una buona
+            rete:
+          </p>
+          <table>
+            <tr>
+              <th>Modalità</th>
+              <th>Ritardo</th>
+            </tr>
+            <tr>
+              <td>Film e giochi</td>
+              <td>circa 0,1 s</td>
+            </tr>
+            <tr>
+              <td>Automatica</td>
+              <td>circa 0,15 s</td>
+            </tr>
+            <tr>
+              <td>Wi-Fi debole</td>
+              <td>circa 0,6 s</td>
+            </tr>
+          </table>
+          <p>
+            Il Wi-Fi e l’altoparlante del telefono aggiungono il loro, le cuffie Bluetooth molto di più. Con
+            “Automatica” il ritardo cresce su una rete che perde pacchetti, fino a circa mezzo secondo.
+          </p>
+        </section>
+        <section id="security">
+          <h2>Chi può ascoltare</h2>
+          <ul>
+            <li>Solo questo PC può aprire la pagina del PC e vedere il codice.</li>
+            <li>Al telefono serve il codice, nuovo a ogni avvio.</li>
+            <li>Il suono è cifrato e va dritto dal PC al telefono. Non passa da nessun server esterno.</li>
+            <li>
+              Le pagine e l’abbinamento non sono cifrati, a meno che non attivi HTTPS. Su una rete con persone di cui
+              non ti fidi, fallo.
             </li>
           </ul>
-
-          <div class="callout callout-info">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <p>
-              Perché solo Chromium su Windows può trasmettere? Perché è l'unico browser che espone la cattura
-              <em>loopback</em> dell'intero audio di sistema senza driver virtuali. La ricezione invece funziona su
-              qualsiasi browser moderno. Vedi <a class="txt" href="compatibility.html">Compatibilità Browser</a>.
-            </p>
-          </div>
-        </article>
-
-        <nav class="wiki-prevnext" aria-label="Pagina successiva">
-          <span></span>
-          <a class="prevnext-link next" href="compatibility.html">
-            <span class="prevnext-dir">Prossima pagina</span>
-            <span class="prevnext-title">Compatibilità Browser →</span>
-          </a>
-        </nav>
-      </main>
-    </div>
-
-    <footer class="site-footer">
-      <div class="landing-wrap">
-        <div class="footer-legal" style="margin-top: 0; border-top: none; padding-top: 0">
-          <span>© <span id="yearNow">2026</span> GabryOsas · MIT License</span>
-          <span
-            ><a
-              href="https://buymeacoffee.com/gabryosas"
-              target="_blank"
-              rel="noopener"
-              style="color: var(--accent-primary); font-weight: 600"
-              >Supporta il progetto su Buy Me a Coffee</a
-            ></span
-          >
-        </div>
-      </div>
+        </section>
+        <section id="advanced">
+          <h2>Impostazioni avanzate</h2>
+          <p>Imposta queste variabili prima di avviare Wifora da un terminale con <code>npm start</code>:</p>
+          <dl>
+            <div>
+              <dt>PORT</dt>
+              <dd>La porta da usare. Di solito è la 3975, o la prima libera dopo.</dd>
+            </div>
+            <div>
+              <dt>WIFORA_TLS_CERT</dt>
+              <dd>Percorso del tuo certificato. Insieme alla chiave attiva HTTPS.</dd>
+            </div>
+            <div>
+              <dt>WIFORA_TLS_KEY</dt>
+              <dd>Percorso della chiave del certificato.</dd>
+            </div>
+          </dl>
+          <pre>
+$env:PORT = 4000
+npm start</pre>
+        </section>
+        <section id="developers">
+          <h2>Per chi programma</h2>
+          <pre>
+Avvia Wifora.bat   si parte da qui
+server/            pagine, abbinamento, audio di Windows
+web/pc/            la pagina sul PC
+web/phone/         la pagina sul telefono
+web/shared/        quello che usano entrambe
+capture/           il programma in C++ che legge l’audio di Windows
+test/              prove automatiche
+tools/             il Wi-Fi simulato, lo script per il download
+docs/              come funziona dentro (in inglese)
+website/           questo sito</pre>
+          <p>
+            <code>npm test</code> avvia le prove, <code>npm run test:loss</code> ripete le misure qui sopra,
+            <code>npm run build:capture</code> ricompila il programma in C++ e richiede Visual Studio.
+          </p>
+          <p>
+            Il programma in C++ serve a non dover condividere lo schermo: legge l’audio direttamente da Windows. Il
+            resto è spiegato in
+            <a href="https://github.com/GabryOsas/Wifora/blob/main/docs/how-it-works.md">How it works inside</a>, in
+            inglese.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <strong class="brand">Wifora</strong>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/GabryOsas/Wifora">GitHub</a>
+      <a href="https://github.com/GabryOsas/Wifora/blob/main/CHANGELOG.md">Cosa è cambiato</a>
+      <a href="https://github.com/GabryOsas/Wifora/blob/main/LICENSE">Licenza MIT</a>
+      <a href="https://buymeacoffee.com/gabryosas">Offrimi un caffè</a>
     </footer>
-
-    <script src="../../assets/site.js"></script>
   </body>
 </html>

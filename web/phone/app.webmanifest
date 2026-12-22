@@ -1,0 +1,9 @@
+{
+  "name": "Wifora",
+  "short_name": "Wifora",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1547f0",
+  "theme_color": "#1547f0",
+  "icons": [{ "src": "/shared/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

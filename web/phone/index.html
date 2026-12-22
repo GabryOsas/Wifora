@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wifora</title>
+    <link rel="icon" href="/shared/logo.svg" />
+    <link rel="apple-touch-icon" href="/shared/icon.png" />
+    <link rel="manifest" href="/phone/app.webmanifest" />
+    <link rel="stylesheet" href="/shared/style.css" />
+    <link rel="stylesheet" href="/phone/phone.css" />
+    <script type="module" src="/phone/phone.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"><img src="/shared/logo.svg" alt="" width="37" height="24" />Wifora</span>
+      <button id="language" class="text-button" type="button" data-t="otherLanguage"></button>
+    </header>
+
+    <main>
+      <h1 id="title" aria-live="polite"></h1>
+      <p id="detail" class="detail" role="status"></p>
+
+      <form id="join">
+        <label id="codeField">
+          <span data-t="code"></span>
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" />
+        </label>
+        <button class="main-button" data-t="listen"></button>
+      </form>
+
+      <button id="toggle" class="toggle" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="play" d="M8 4.5v15l12-7.5z" />
+          <path class="pause" d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z" />
+        </svg>
+        <span id="toggleText"></span>
+      </button>
+    </main>
+
+    <footer>
+      <button id="leave" class="text-button" type="button" data-t="leave" hidden></button>
+    </footer>
+    <audio id="audio" playsinline></audio>
+  </body>
+</html>

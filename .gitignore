@@ -1,39 +1,9 @@
-# Dependencies
 node_modules/
-
-# OS metadata
+*.log
+.env*
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 desktop.ini
-$RECYCLE.BIN/
-
-# Environment and secrets
-.env
-.env.local
-.env.*.local
-
-# Local runtime config (chosen port, persisted by CLI/Web console)
-wifora.config.json
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Editor and IDE directories
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Temporary and test scratch files
-scratch/
-tmp/
-*.tmp
-*.docx
-
-# Local native build outputs
-native/wasapi/build/
-native/wasapi/wifora-audio.exe
+dist/
